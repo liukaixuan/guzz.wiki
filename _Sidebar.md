@@ -1,7 +1,7 @@
 #TutorialStart  
 
 #基础设置:
-* [1. Guzz运行环境][home]
+* [1. Guzz运行环境][1]
 * [2. 配置与启动guzz][home]
 * [3. 配置guzz.xml][home]
 * [4. 配置guzz_app.properties][home]
@@ -31,3 +31,4 @@
 * [4. 单元测试覆盖情况][home]
 
 [home]: https://github.com/liukaixuan/guzz/
+[1]: https://github.com/liukaixuan/guzz/wiki/Guzz%E8%BF%90%E8%A1%8C%E7%8E%AF%E5%A2%83
