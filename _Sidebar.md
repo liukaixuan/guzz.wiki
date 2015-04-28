@@ -12,6 +12,7 @@
 * [9. 查询表达式][home]
 * [10. guzz taglib][home]
 * [11. 配置数据库连接池][home]
+
 # 高级设置：
 * [12. 延迟加载(lazy load)与自定义加载(如从文件系统或Web Service中加载某些属性)][home]
 * [13. Blob与Clob使用][home]
@@ -24,7 +25,6 @@
 * [20. 动态加载SQL（DynamicSQL）][home]
 
 # 附录：
-
 * [1. guzz自带的基础服务介绍][home]
 * [2. 在guzz中获取spring定义的bean][home]
 * [3. Guzz JPA Annotation参考][home]
