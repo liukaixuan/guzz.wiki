@@ -2,7 +2,7 @@
 
 #基础设置:
 * [1. Guzz运行环境][1]
-* [2. 配置与启动guzz][home]
+* [2. 配置与启动guzz][2]
 * [3. 配置guzz.xml][home]
 * [4. 配置guzz_app.properties][home]
 * [5. 配置数据库映射文件hbm.xml][home]
@@ -32,3 +32,4 @@
 
 [home]: https://github.com/liukaixuan/guzz/
 [1]: https://github.com/liukaixuan/guzz/wiki/Guzz%E8%BF%90%E8%A1%8C%E7%8E%AF%E5%A2%83
+[2]: https://github.com/liukaixuan/guzz/wiki/%E9%85%8D%E7%BD%AE%E4%B8%8E%E5%90%AF%E5%8A%A8guzz 
