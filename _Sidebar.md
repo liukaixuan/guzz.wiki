@@ -35,5 +35,5 @@
 [2]: https://github.com/liukaixuan/guzz/wiki/%E9%85%8D%E7%BD%AE%E4%B8%8E%E5%90%AF%E5%8A%A8guzz 
 [3]: https://github.com/liukaixuan/guzz/wiki/%E9%85%8D%E7%BD%AEguzz.xml
 [4]: https://github.com/liukaixuan/guzz/wiki/%E9%85%8D%E7%BD%AEguzz_app.properties
-[4]: https://github.com/liukaixuan/guzz/wiki/配置数据库映射文件hbm.xml
+[5]: https://github.com/liukaixuan/guzz/wiki/配置数据库映射文件hbm.xml
 [home]: https://github.com/liukaixuan/guzz/wiki/working
