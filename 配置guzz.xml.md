@@ -105,3 +105,37 @@ select|update的templated属性用于开启模板化SQL，也就是根据参数�
 **orm：**定义sql查询结果字段与对象的对应关系，类似ibatis。可以通过指定dbgroup覆盖sqlMap中设定的数据库。 orm可以放在sqlMap内，表示此ORM在本sqlmap内有效，也可以放在sqlMap外，表示所有sqlMap中的select/update都可以使用。放在sqlMap内的orm优先级高于放在sqlMap的，同时orm名称不能是business name，所有business name会按照自己的名字自动声明自己为一个全局的orm。因此，在配置的sql语句选择orm时，可以填写为business name使用hbm.xml的映射关系（hbm.xml中所有的特殊功能，包括表分切自定义属性延迟加载等将依然有效），但此时将查询结果转换成java对象时采用hibernate的规则，查询多少字段映射多少字段，没有select的属性设为默认值。
 
 **orm/result：**每1个Result代表一列的对应关系，property为java属性名，column为数据库属性，type为数据类型（与hbm.xml中的type含义和取值相同）；如果type没有指定，则通过orm/class按照property属性反射获取类型。
+
+
+# sql语句中特殊字符转义
+在sql语句中，某些特殊的字符为sql语句保留或是guzz保留。如果这些字符仅仅是参数值的一部分，在拼接成sql语句中时，需要进行转义。
+
+**需要转义的字符有：**
+<table class="wikitable">
+		<tbody>
+			<tr>
+				<td style="border: 1px solid #ccc; padding: 5px;">特殊字符</td>
+				<td style="border: 1px solid #ccc; padding: 5px;">转义写法</td>
+			</tr>
+			<tr>
+				<td style="border: 1px solid #ccc; padding: 5px;">:</td>
+				<td style="border: 1px solid #ccc; padding: 5px;">\:</td>
+			</tr>
+			<tr>
+				<td style="border: 1px solid #ccc; padding: 5px;">@</td>
+				<td style="border: 1px solid #ccc; padding: 5px;">\@</td>
+			</tr>
+			<tr>
+				<td style="border: 1px solid #ccc; padding: 5px;">'</td>
+				<td style="border: 1px solid #ccc; padding: 5px;">\'</td>
+			</tr>
+			<tr>
+				<td style="border: 1px solid #ccc; padding: 5px;">\</td>
+				<td style="border: 1px solid #ccc; padding: 5px;">\\</td>
+			</tr>
+			<tr>
+				<td style="border: 1px solid #ccc; padding: 5px;">"</td>
+				<td style="border: 1px solid #ccc; padding: 5px;">\"</td>
+			</tr>
+		</tbody>
+	</table>
