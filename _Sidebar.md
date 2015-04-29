@@ -5,7 +5,7 @@
 * [2. 配置与启动guzz][2]
 * [3. 配置guzz.xml][3]
 * [4. 配置guzz_app.properties][4]
-* [5. 配置数据库映射文件hbm.xml][home]
+* [5. 配置数据库映射文件hbm.xml][5]
 * [6. 或通过annotation声明ORM][home]
 * [7. 或按照目录声明ORM][home]
 * [8. 编写数据库操作][home]
@@ -35,4 +35,5 @@
 [2]: https://github.com/liukaixuan/guzz/wiki/%E9%85%8D%E7%BD%AE%E4%B8%8E%E5%90%AF%E5%8A%A8guzz 
 [3]: https://github.com/liukaixuan/guzz/wiki/%E9%85%8D%E7%BD%AEguzz.xml
 [4]: https://github.com/liukaixuan/guzz/wiki/%E9%85%8D%E7%BD%AEguzz_app.properties
+[4]: https://github.com/liukaixuan/guzz/wiki/配置数据库映射文件hbm.xml
 [home]: https://github.com/liukaixuan/guzz/wiki/working
