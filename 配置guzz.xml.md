@@ -140,9 +140,10 @@ select|update的templated属性用于开启模板化SQL，也就是根据参数�
 		</tbody>
 	</table>
 
+
 **举例来说：**
 
-    select * from @@article where @title=:title and @createdTime > to_date('20110101 0\:0\:0', 'YYYYMMDD HH24\:MI\:SS')
+     select * from @@article where @title=:title and @createdTime > to_date('20110101 0\:0\:0', 'YYYYMMDD HH24\:MI\:SS')
 在上面的例子中，时间值包含“:”，则需要进行转义；否则guzz将把“:”后的内容当作命名参数处理，引发错误。
 
 注意： 如果参数值通过命名参数传入，特殊字符也不需要转义。转义仅适用于直接的sql拼接。
