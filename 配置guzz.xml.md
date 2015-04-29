@@ -201,11 +201,12 @@ select|update的templated属性用于开启模板化SQL，也就是根据参数�
 										<td style="border: 1px solid #ccc; padding: 5px;">
 											不支持分页查询。未测试。</td>
 									</tr>
-								</table>
+</table>
+
 # guzz支持的数据类型
 
 
-							<table class="wikitable">
+<table class="wikitable">
 									<tr>
 										<td style="border: 1px solid #ccc; padding: 5px;"><strong>数据库</strong>
 										</td>
