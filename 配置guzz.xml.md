@@ -139,3 +139,414 @@ select|update的templated属性用于开启模板化SQL，也就是根据参数�
 			</tr>
 		</tbody>
 	</table>
+
+**举例来说：**
+
+    select * from @@article where @title=:title and @createdTime > to_date('20110101 0\:0\:0', 'YYYYMMDD HH24\:MI\:SS')
+在上面的例子中，时间值包含“:”，则需要进行转义；否则guzz将把“:”后的内容当作命名参数处理，引发错误。
+
+注意： 如果参数值通过命名参数传入，特殊字符也不需要转义。转义仅适用于直接的sql拼接。
+
+# guzz支持的数据库和dialect
+
+<table class="wikitable">
+<tr>
+<td style="border: 1px solid #ccc; padding: 5px;">数据库</td>
+										<td style="border: 1px solid #ccc; padding: 5px;">
+											dialect</td>
+										<td style="border: 1px solid #ccc; padding: 5px;">备注</td>
+									</tr>
+									<tr>
+										<td style="border: 1px solid #ccc; padding: 5px;">Mysql
+											5.0+</td>
+										<td style="border: 1px solid #ccc; padding: 5px;">
+											org.guzz.dialect.Mysql5Dialect</td>
+										<td style="border: 1px solid #ccc; padding: 5px;">
+											估计老版本的也支持，没有测试过</td>
+									</tr>
+									<tr>
+										<td style="border: 1px solid #ccc; padding: 5px;">Oracle
+											8i</td>
+										<td style="border: 1px solid #ccc; padding: 5px;">
+											org.guzz.dialect.Oracle8iDialect</td>
+										<td style="border: 1px solid #ccc; padding: 5px;">-</td>
+									</tr>
+									<tr>
+										<td style="border: 1px solid #ccc; padding: 5px;">Oracle
+											9i</td>
+										<td style="border: 1px solid #ccc; padding: 5px;">
+											org.guzz.dialect.Oracle9iDialect</td>
+										<td style="border: 1px solid #ccc; padding: 5px;">-</td>
+									</tr>
+									<tr>
+										<td style="border: 1px solid #ccc; padding: 5px;">Oracle
+											10g</td>
+										<td style="border: 1px solid #ccc; padding: 5px;">
+											org.guzz.dialect.Oracle10gDialect</td>
+										<td style="border: 1px solid #ccc; padding: 5px;">-</td>
+									</tr>
+									<tr>
+										<td style="border: 1px solid #ccc; padding: 5px;">H2
+											Database</td>
+										<td style="border: 1px solid #ccc; padding: 5px;">
+											org.guzz.dialect.H2Dialect</td>
+										<td style="border: 1px solid #ccc; padding: 5px;">-</td>
+									</tr>
+									<tr>
+										<td style="border: 1px solid #ccc; padding: 5px;">
+											Microsoft SQL Server 2000+</td>
+										<td style="border: 1px solid #ccc; padding: 5px;">
+											org.guzz.dialect.MSSQLDialect</td>
+										<td style="border: 1px solid #ccc; padding: 5px;">
+											不支持分页查询。未测试。</td>
+									</tr>
+								</table>
+# guzz支持的数据类型
+
+
+							<table class="wikitable">
+									<tr>
+										<td style="border: 1px solid #ccc; padding: 5px;"><strong>数据库</strong>
+										</td>
+										<td style="border: 1px solid #ccc; padding: 5px;"><strong>数据库数据类型</strong>
+										</td>
+										<td style="border: 1px solid #ccc; padding: 5px;"><strong>guzz中type取值</strong>
+										</td>
+										<td style="border: 1px solid #ccc; padding: 5px;"><strong>Java类型</strong>
+										</td>
+										<td style="border: 1px solid #ccc; padding: 5px;"><strong>含义</strong>
+										</td>
+									</tr>
+									<tr>
+										<td style="border: 1px solid #ccc; padding: 5px;">所有</td>
+										<td style="border: 1px solid #ccc; padding: 5px;">int</td>
+										<td style="border: 1px solid #ccc; padding: 5px;">int</td>
+										<td style="border: 1px solid #ccc; padding: 5px;">int</td>
+										<td style="border: 1px solid #ccc; padding: 5px;">整数</td>
+									</tr>
+									<tr>
+										<td style="border: 1px solid #ccc; padding: 5px;">所有</td>
+										<td style="border: 1px solid #ccc; padding: 5px;">string
+										</td>
+										<td style="border: 1px solid #ccc; padding: 5px;">string
+										</td>
+										<td style="border: 1px solid #ccc; padding: 5px;">
+											java.lang.String</td>
+										<td style="border: 1px solid #ccc; padding: 5px;">字符型</td>
+									</tr>
+									<tr>
+										<td style="border: 1px solid #ccc; padding: 5px;">所有</td>
+										<td style="border: 1px solid #ccc; padding: 5px;">
+											varchar</td>
+										<td style="border: 1px solid #ccc; padding: 5px;">string
+										</td>
+										<td style="border: 1px solid #ccc; padding: 5px;">
+											java.lang.String</td>
+										<td style="border: 1px solid #ccc; padding: 5px;">字符型</td>
+									</tr>
+									<tr>
+										<td style="border: 1px solid #ccc; padding: 5px;">所有</td>
+										<td style="border: 1px solid #ccc; padding: 5px;">
+											nvarchar</td>
+										<td style="border: 1px solid #ccc; padding: 5px;">string
+										</td>
+										<td style="border: 1px solid #ccc; padding: 5px;">
+											java.lang.String</td>
+										<td style="border: 1px solid #ccc; padding: 5px;">字符型</td>
+									</tr>
+									<tr>
+										<td style="border: 1px solid #ccc; padding: 5px;">所有</td>
+										<td style="border: 1px solid #ccc; padding: 5px;">char</td>
+										<td style="border: 1px solid #ccc; padding: 5px;">string
+										</td>
+										<td style="border: 1px solid #ccc; padding: 5px;">
+											java.lang.String</td>
+										<td style="border: 1px solid #ccc; padding: 5px;">字符型</td>
+									</tr>
+									<tr>
+										<td style="border: 1px solid #ccc; padding: 5px;">所有</td>
+										<td style="border: 1px solid #ccc; padding: 5px;">nchar</td>
+										<td style="border: 1px solid #ccc; padding: 5px;">string
+										</td>
+										<td style="border: 1px solid #ccc; padding: 5px;">
+											java.lang.String</td>
+										<td style="border: 1px solid #ccc; padding: 5px;">字符型</td>
+									</tr>
+									<tr>
+										<td style="border: 1px solid #ccc; padding: 5px;">所有</td>
+										<td style="border: 1px solid #ccc; padding: 5px;">text</td>
+										<td style="border: 1px solid #ccc; padding: 5px;">string
+										</td>
+										<td style="border: 1px solid #ccc; padding: 5px;">
+											java.lang.String</td>
+										<td style="border: 1px solid #ccc; padding: 5px;">字符型</td>
+									</tr>
+									<tr>
+										<td style="border: 1px solid #ccc; padding: 5px;">所有</td>
+										<td style="border: 1px solid #ccc; padding: 5px;">
+											datetime</td>
+										<td style="border: 1px solid #ccc; padding: 5px;">
+											datetime</td>
+										<td style="border: 1px solid #ccc; padding: 5px;">
+											java.util.Date或java.sql.Timestamp</td>
+										<td style="border: 1px solid #ccc; padding: 5px;">
+											时间戳，包含日期和时间</td>
+									</tr>
+									<tr>
+										<td style="border: 1px solid #ccc; padding: 5px;">所有</td>
+										<td style="border: 1px solid #ccc; padding: 5px;">
+											timestamp</td>
+										<td style="border: 1px solid #ccc; padding: 5px;">
+											datetime</td>
+										<td style="border: 1px solid #ccc; padding: 5px;">
+											java.util.Date或java.sql.Timestamp</td>
+										<td style="border: 1px solid #ccc; padding: 5px;">
+											时间戳，包含日期和时间</td>
+									</tr>
+									<tr>
+										<td style="border: 1px solid #ccc; padding: 5px;">所有</td>
+										<td style="border: 1px solid #ccc; padding: 5px;">date</td>
+										<td style="border: 1px solid #ccc; padding: 5px;">date</td>
+										<td style="border: 1px solid #ccc; padding: 5px;">
+											java.util.Date或java.sql.Date</td>
+										<td style="border: 1px solid #ccc; padding: 5px;">日期</td>
+									</tr>
+									<tr>
+										<td style="border: 1px solid #ccc; padding: 5px;">所有</td>
+										<td style="border: 1px solid #ccc; padding: 5px;">time</td>
+										<td style="border: 1px solid #ccc; padding: 5px;">time</td>
+										<td style="border: 1px solid #ccc; padding: 5px;">
+											java.util.Date或java.sql.Time</td>
+										<td style="border: 1px solid #ccc; padding: 5px;">时间</td>
+									</tr>
+									<tr>
+										<td style="border: 1px solid #ccc; padding: 5px;">所有</td>
+										<td style="border: 1px solid #ccc; padding: 5px;">bool</td>
+										<td style="border: 1px solid #ccc; padding: 5px;">
+											boolean</td>
+										<td style="border: 1px solid #ccc; padding: 5px;">
+											boolean</td>
+										<td style="border: 1px solid #ccc; padding: 5px;">布尔型</td>
+									</tr>
+									<tr>
+										<td style="border: 1px solid #ccc; padding: 5px;">所有</td>
+										<td style="border: 1px solid #ccc; padding: 5px;">
+											boolean</td>
+										<td style="border: 1px solid #ccc; padding: 5px;">
+											boolean</td>
+										<td style="border: 1px solid #ccc; padding: 5px;">
+											boolean</td>
+										<td style="border: 1px solid #ccc; padding: 5px;">布尔型</td>
+									</tr>
+									<tr>
+										<td style="border: 1px solid #ccc; padding: 5px;">所有</td>
+										<td style="border: 1px solid #ccc; padding: 5px;">bigint
+										</td>
+										<td style="border: 1px solid #ccc; padding: 5px;">bigint
+										</td>
+										<td style="border: 1px solid #ccc; padding: 5px;">long</td>
+										<td style="border: 1px solid #ccc; padding: 5px;">长整型</td>
+									</tr>
+									<tr>
+										<td style="border: 1px solid #ccc; padding: 5px;">所有</td>
+										<td style="border: 1px solid #ccc; padding: 5px;">long</td>
+										<td style="border: 1px solid #ccc; padding: 5px;">bigint
+										</td>
+										<td style="border: 1px solid #ccc; padding: 5px;">long</td>
+										<td style="border: 1px solid #ccc; padding: 5px;">长整型</td>
+									</tr>
+									<tr>
+										<td style="border: 1px solid #ccc; padding: 5px;">所有</td>
+										<td style="border: 1px solid #ccc; padding: 5px;">double
+										</td>
+										<td style="border: 1px solid #ccc; padding: 5px;">double
+										</td>
+										<td style="border: 1px solid #ccc; padding: 5px;">double
+										</td>
+										<td style="border: 1px solid #ccc; padding: 5px;">长浮点型</td>
+									</tr>
+									<tr>
+										<td style="border: 1px solid #ccc; padding: 5px;">所有</td>
+										<td style="border: 1px solid #ccc; padding: 5px;">money</td>
+										<td style="border: 1px solid #ccc; padding: 5px;">
+											decimal</td>
+										<td style="border: 1px solid #ccc; padding: 5px;">
+											java.math.BigDecimal</td>
+										<td style="border: 1px solid #ccc; padding: 5px;">货币类型</td>
+									</tr>
+									<tr>
+										<td style="border: 1px solid #ccc; padding: 5px;">所有</td>
+										<td style="border: 1px solid #ccc; padding: 5px;">
+											decimal</td>
+										<td style="border: 1px solid #ccc; padding: 5px;">
+											decimal</td>
+										<td style="border: 1px solid #ccc; padding: 5px;">
+											java.math.BigDecimal</td>
+										<td style="border: 1px solid #ccc; padding: 5px;">货币类型</td>
+									</tr>
+									<tr>
+										<td style="border: 1px solid #ccc; padding: 5px;">所有</td>
+										<td style="border: 1px solid #ccc; padding: 5px;">float</td>
+										<td style="border: 1px solid #ccc; padding: 5px;">float</td>
+										<td style="border: 1px solid #ccc; padding: 5px;">float</td>
+										<td style="border: 1px solid #ccc; padding: 5px;">浮点型</td>
+									</tr>
+									<tr>
+										<td style="border: 1px solid #ccc; padding: 5px;">所有</td>
+										<td style="border: 1px solid #ccc; padding: 5px;">short</td>
+										<td style="border: 1px solid #ccc; padding: 5px;">short</td>
+										<td style="border: 1px solid #ccc; padding: 5px;">short</td>
+										<td style="border: 1px solid #ccc; padding: 5px;">短整型</td>
+									</tr>
+									<tr>
+										<td style="border: 1px solid #ccc; padding: 5px;">所有</td>
+										<td style="border: 1px solid #ccc; padding: 5px;">
+											smallint</td>
+										<td style="border: 1px solid #ccc; padding: 5px;">short</td>
+										<td style="border: 1px solid #ccc; padding: 5px;">short</td>
+										<td style="border: 1px solid #ccc; padding: 5px;">短整型</td>
+									</tr>
+									<tr>
+										<td style="border: 1px solid #ccc; padding: 5px;">所有</td>
+										<td style="border: 1px solid #ccc; padding: 5px;">
+											tinyint</td>
+										<td style="border: 1px solid #ccc; padding: 5px;">short</td>
+										<td style="border: 1px solid #ccc; padding: 5px;">short</td>
+										<td style="border: 1px solid #ccc; padding: 5px;">短整型</td>
+									</tr>
+									<tr>
+										<td style="border: 1px solid #ccc; padding: 5px;">所有</td>
+										<td style="border: 1px solid #ccc; padding: 5px;">byte</td>
+										<td style="border: 1px solid #ccc; padding: 5px;">byte</td>
+										<td style="border: 1px solid #ccc; padding: 5px;">byte</td>
+										<td style="border: 1px solid #ccc; padding: 5px;">字节</td>
+									</tr>
+									<tr>
+										<td style="border: 1px solid #ccc; padding: 5px;">所有</td>
+										<td style="border: 1px solid #ccc; padding: 5px;">bit</td>
+										<td style="border: 1px solid #ccc; padding: 5px;">byte</td>
+										<td style="border: 1px solid #ccc; padding: 5px;">byte</td>
+										<td style="border: 1px solid #ccc; padding: 5px;">字节</td>
+									</tr>
+									<tr>
+										<td style="border: 1px solid #ccc; padding: 5px;">所有</td>
+										<td style="border: 1px solid #ccc; padding: 5px;">bytes</td>
+										<td style="border: 1px solid #ccc; padding: 5px;">bytes</td>
+										<td style="border: 1px solid #ccc; padding: 5px;">byte<tt>[]</tt>
+										</td>
+										<td style="border: 1px solid #ccc; padding: 5px;">字节数组</td>
+									</tr>
+									<tr>
+										<td style="border: 1px solid #ccc; padding: 5px;">所有</td>
+										<td style="border: 1px solid #ccc; padding: 5px;">binary
+										</td>
+										<td style="border: 1px solid #ccc; padding: 5px;">bytes</td>
+										<td style="border: 1px solid #ccc; padding: 5px;">byte<tt>[]</tt>
+										</td>
+										<td style="border: 1px solid #ccc; padding: 5px;">字节数组</td>
+									</tr>
+									<tr>
+										<td style="border: 1px solid #ccc; padding: 5px;">所有</td>
+										<td style="border: 1px solid #ccc; padding: 5px;">
+											varbinary</td>
+										<td style="border: 1px solid #ccc; padding: 5px;">bytes</td>
+										<td style="border: 1px solid #ccc; padding: 5px;">byte<tt>[]</tt>
+										</td>
+										<td style="border: 1px solid #ccc; padding: 5px;">字节数组</td>
+									</tr>
+									<tr>
+										<td style="border: 1px solid #ccc; padding: 5px;">所有</td>
+										<td style="border: 1px solid #ccc; padding: 5px;">clob</td>
+										<td style="border: 1px solid #ccc; padding: 5px;">clob</td>
+										<td style="border: 1px solid #ccc; padding: 5px;">
+											org.guzz.pojo.lob.TranClob</td>
+										<td style="border: 1px solid #ccc; padding: 5px;">大字符</td>
+									</tr>
+									<tr>
+										<td style="border: 1px solid #ccc; padding: 5px;">所有</td>
+										<td style="border: 1px solid #ccc; padding: 5px;">blob</td>
+										<td style="border: 1px solid #ccc; padding: 5px;">blob</td>
+										<td style="border: 1px solid #ccc; padding: 5px;">
+											org.guzz.pojo.lob.TranBlob</td>
+										<td style="border: 1px solid #ccc; padding: 5px;">大二进制</td>
+									</tr>
+									<tr>
+										<td style="border: 1px solid #ccc; padding: 5px;">所有</td>
+										<td style="border: 1px solid #ccc; padding: 5px;">int</td>
+										<td style="border: 1px solid #ccc; padding: 5px;">
+											enum.ordinal|enum.class.fullname</td>
+										<td style="border: 1px solid #ccc; padding: 5px;">enum类</td>
+										<td style="border: 1px solid #ccc; padding: 5px;">
+											java枚举类型。数据库中为整数定义，enum.class.fullname为枚举类的完整类名。</td>
+									</tr>
+									<tr>
+										<td style="border: 1px solid #ccc; padding: 5px;">所有</td>
+										<td style="border: 1px solid #ccc; padding: 5px;">
+											varchar</td>
+										<td style="border: 1px solid #ccc; padding: 5px;">
+											enum.string|enum.class.fullname</td>
+										<td style="border: 1px solid #ccc; padding: 5px;">enum类</td>
+										<td style="border: 1px solid #ccc; padding: 5px;">
+											java枚举类型。数据库中为字符定义，enum.class.fullname为枚举类的完整类名。</td>
+									</tr>
+									<tr>
+										<td style="border: 1px solid #ccc; padding: 5px;">
+											Microsoft SQL Server</td>
+										<td style="border: 1px solid #ccc; padding: 5px;">image</td>
+										<td style="border: 1px solid #ccc; padding: 5px;">bytes</td>
+										<td style="border: 1px solid #ccc; padding: 5px;">byte<tt>[]</tt>
+										</td>
+										<td style="border: 1px solid #ccc; padding: 5px;">字节数组</td>
+									</tr>
+									<tr>
+										<td style="border: 1px solid #ccc; padding: 5px;">
+											Microsoft SQL Server</td>
+										<td style="border: 1px solid #ccc; padding: 5px;">
+											varbinary</td>
+										<td style="border: 1px solid #ccc; padding: 5px;">bytes</td>
+										<td style="border: 1px solid #ccc; padding: 5px;">byte<tt>[]</tt>
+										</td>
+										<td style="border: 1px solid #ccc; padding: 5px;">字节数组</td>
+									</tr>
+									<tr>
+										<td style="border: 1px solid #ccc; padding: 5px;">
+											Oracle8i+</td>
+										<td style="border: 1px solid #ccc; padding: 5px;">oracle
+											long类型</td>
+										<td style="border: 1px solid #ccc; padding: 5px;">
+											Oracle.Long</td>
+										<td style="border: 1px solid #ccc; padding: 5px;">
+											java.lang.String</td>
+										<td style="border: 1px solid #ccc; padding: 5px;">
+											string字符型</td>
+									</tr>
+									<tr>
+										<td style="border: 1px solid #ccc; padding: 5px;">
+											Oracle8i+</td>
+										<td style="border: 1px solid #ccc; padding: 5px;">
+											varchar2</td>
+										<td style="border: 1px solid #ccc; padding: 5px;">string
+										</td>
+										<td style="border: 1px solid #ccc; padding: 5px;">
+											java.lang.String</td>
+										<td style="border: 1px solid #ccc; padding: 5px;">字符型</td>
+									</tr>
+									<tr>
+										<td style="border: 1px solid #ccc; padding: 5px;">
+											Oracle8i+</td>
+										<td style="border: 1px solid #ccc; padding: 5px;">nclob</td>
+										<td style="border: 1px solid #ccc; padding: 5px;">clob</td>
+										<td style="border: 1px solid #ccc; padding: 5px;">
+											org.guzz.pojo.lob.TranClob</td>
+										<td style="border: 1px solid #ccc; padding: 5px;">大字符</td>
+									</tr>
+									<tr>
+										<td style="border: 1px solid #ccc; padding: 5px;">
+											Oracle8i+</td>
+										<td style="border: 1px solid #ccc; padding: 5px;">raw</td>
+										<td style="border: 1px solid #ccc; padding: 5px;">bytes</td>
+										<td style="border: 1px solid #ccc; padding: 5px;">byte<tt>[]</tt>
+										</td>
+										<td style="border: 1px solid #ccc; padding: 5px;">字节数组</td>
+									</tr>
+</table>
