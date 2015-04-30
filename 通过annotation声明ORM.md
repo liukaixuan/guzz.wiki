@@ -124,3 +124,12 @@ public class User implements Serializable {
 									abc.hbm.xml.bak，或是NotUseAnyMore.class.bak，只要文件内容是映射文件内容，一样会被加载。
 								
 								如果您需要package-scan，但又不使用spring，请留言。如果有较多这种场景，我们会开发不依赖spring的package-scan。 
+
+</p>
+</div>
+</div>
+</td>
+<tr>
+</table>
+</div>
+
