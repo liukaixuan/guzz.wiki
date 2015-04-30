@@ -28,8 +28,10 @@
 # 附录：
 * [1. guzz自带的基础服务介绍][F1]
 * [2. guzz与spring相互引用接口][F2]
-* [3. Guzz JPA Annotation参考][home]
-* [4. 单元测试覆盖情况][home]
+* [3. Guzz JPA Annotation参考][F3]
+* [4. Velocity支持][F4]
+* [5. 单元测试覆盖情况][F5]
+
 
 [home]: https://github.com/liukaixuan/guzz/
 [1]: https://github.com/liukaixuan/guzz/wiki/Guzz%E8%BF%90%E8%A1%8C%E7%8E%AF%E5%A2%83
@@ -56,6 +58,6 @@
 [home]: https://github.com/liukaixuan/guzz/wiki/working
 [F1]: https://github.com/liukaixuan/guzz/wiki/guzz%E8%87%AA%E5%B8%A6%E7%9A%84%E5%9F%BA%E7%A1%80%E6%9C%8D%E5%8A%A1%E4%BB%8B%E7%BB%8D
 [F2]: https://github.com/liukaixuan/guzz/wiki/guzz与spring相互引用接口
-[F3]: https://github.com/liukaixuan/guzz/wiki/guzz%E8%87%AA%E5%B8%A6%E7%9A%84%E5%9F%BA%E7%A1%80%E6%9C%8D%E5%8A%A1%E4%BB%8B%E7%BB%8D
-
-[F4]: https://github.com/liukaixuan/guzz/wiki/guzz%E8%87%AA%E5%B8%A6%E7%9A%84%E5%9F%BA%E7%A1%80%E6%9C%8D%E5%8A%A1%E4%BB%8B%E7%BB%8D
+[F3]: https://github.com/liukaixuan/guzz/wiki/Guzz%20JPA%20Annotation参考
+[F4]: https://github.com/liukaixuan/guzz/wiki/Velocity支持
+[F5]: https://github.com/liukaixuan/guzz/wiki/单元测试覆盖情况
