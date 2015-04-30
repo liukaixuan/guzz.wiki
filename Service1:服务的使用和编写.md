@@ -221,11 +221,11 @@ serverList=localhost:11211
 								</ul>
 								<ul>
 									<li>9. call shutdown() when guzz exits.</li>
-								</ul>
-								</p>
-							</div>
-						</div>
-					</td>
-				<tr>
-			</table>
-		</div>
+</ul>
+</p>
+</div>
+</div>
+</td>
+<tr>
+</table>
+</div>
