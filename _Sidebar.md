@@ -40,7 +40,7 @@
 [7]: https://github.com/liukaixuan/guzz/wiki/批量添加领域对象映射
 [8]: https://github.com/liukaixuan/guzz/wiki/编写数据库操作
 [9]: https://github.com/liukaixuan/guzz/wiki/查询表达式
-[10]: https://github.com/liukaixuan/guzz/wiki/guzztaglib
+[10]: https://github.com/liukaixuan/guzz/wiki/guzz%20taglib
 [11]: https://github.com/liukaixuan/guzz/wiki/配置数据库连接池
 [12]: https://github.com/liukaixuan/guzz/wiki/批量添加领域对象映射
 [13]: https://github.com/liukaixuan/guzz/wiki/批量添加领域对象映射
