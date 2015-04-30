@@ -35,7 +35,7 @@
 									<strong>应用实现blob的插入：</strong>
 								</p>
 <pre class="prettyprint">               
-                FileInputStream fis = new FileInputStream(“a big file.png”) ;
+        FileInputStream fis = new FileInputStream(“a big file.png”) ;
 		
 		WriteTranSession tran = tm.openRWTran(false) ;		
 		
@@ -58,7 +58,7 @@
 								对于Oracle数据，插入Blob需要先插入空，在更新，下面代码说明如何将图片存入Oracle库：
 
 <pre class="prettyprint">                       
-                FileInputStream fis = new FileInputStream(“a big file.png”) ;
+        FileInputStream fis = new FileInputStream(“a big file.png”) ;
 		
 		WriteTranSession tran = tm.openRWTran(false) ;		
 		byte[] tb = new byte[1] ;
