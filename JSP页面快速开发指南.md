@@ -10,7 +10,7 @@
 		fmt: 标签。 jsp和标签标准库的资料可以参考： <a
 			href="http://java.sun.com/j2ee/1.4/docs/tutorial/doc/JSPIntro.html#wp100465"
 			rel="nofollow">官方使用帮助教程(英文版)</a> <a
-			href="http://www.drupaling.cn/a/JAVA/JSP/2009/0924/1206.html"
+			href="http://www.yiibai.com/jstl/"
 			rel="nofollow">JSTL简要教程（中文文章）</a> <a
 			href="http://java.sun.com/products/jsp/jstl/1.1/docs/tlddocs/index.html"
 			rel="nofollow">标准标签库标签api</a>
