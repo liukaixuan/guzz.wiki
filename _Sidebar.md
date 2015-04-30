@@ -7,11 +7,11 @@
 * [4. 配置guzz_app.properties][4]
 * [5. 配置数据库映射文件hbm.xml][5]
 * [6. 或通过annotation声明ORM][6]
-* [7. 或按照目录声明ORM][home]
-* [8. 编写数据库操作][home]
-* [9. 查询表达式][home]
-* [10. guzz taglib][home]
-* [11. 配置数据库连接池][home]
+* [7. 或按照目录声明ORM][7]
+* [8. 编写数据库操作][8]
+* [9. 查询表达式][9]
+* [10. guzz taglib][10]
+* [11. 配置数据库连接池][11]
 
 # 高级设置：
 * [12. 延迟加载(lazy load)与自定义加载(如从文件系统或Web Service中加载某些属性)][home]
@@ -37,4 +37,17 @@
 [4]: https://github.com/liukaixuan/guzz/wiki/%E9%85%8D%E7%BD%AEguzz_app.properties
 [5]: https://github.com/liukaixuan/guzz/wiki/配置数据库映射文件hbm.xml
 [6]: https://github.com/liukaixuan/guzz/wiki/%E9%80%9A%E8%BF%87annotation%E5%A3%B0%E6%98%8EORM#
+[7]: https://github.com/liukaixuan/guzz/wiki/批量添加领域对象映射
+[8]: https://github.com/liukaixuan/guzz/wiki/编写数据库操作
+[9]: https://github.com/liukaixuan/guzz/wiki/查询表达式
+[10]: https://github.com/liukaixuan/guzz/wiki/guzz taglib
+[11]: https://github.com/liukaixuan/guzz/wiki/配置数据库连接池
+[12]: https://github.com/liukaixuan/guzz/wiki/批量添加领域对象映射
+[13]: https://github.com/liukaixuan/guzz/wiki/批量添加领域对象映射
+[14]: https://github.com/liukaixuan/guzz/wiki/批量添加领域对象映射
+[15]: https://github.com/liukaixuan/guzz/wiki/批量添加领域对象映射
+[17]: https://github.com/liukaixuan/guzz/wiki/批量添加领域对象映射
+[18]: https://github.com/liukaixuan/guzz/wiki/批量添加领域对象映射
+[19]: https://github.com/liukaixuan/guzz/wiki/批量添加领域对象映射
+[20]: https://github.com/liukaixuan/guzz/wiki/批量添加领域对象映射
 [home]: https://github.com/liukaixuan/guzz/wiki/working
