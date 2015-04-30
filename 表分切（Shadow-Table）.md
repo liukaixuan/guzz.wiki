@@ -113,19 +113,19 @@ public class CommentShadowView extends AbstractShadowTableView {
 										href="#step_4:_保存一个Comment对象" class="section_anchor"></a>
 								</h3>
 								调用方法与普通对象一样，首先获取事务管理器，打开一个写事务，保存领域对象。
-								<pre class="prettyprint">		        TransactionManager tm = guzzContext.getTransactionManager() ;
-		        WriteTranSession session = tm.openRWTran(true) ;
+<pre class="prettyprint">
+    TransactionManager tm = guzzContext.getTransactionManager() ;
+    WriteTranSession session = tm.openRWTran(true) ;
 
-                        Comment c = new Comment() ;			
-			c.setContent(&quot;my content&quot;) ;
-			Date now = new Date() ;
-			c.setCreatedTime(now) ;
-			c.setUserName(&quot;lucy&quot;) ;
-			c.setUserId(i) ;
+    Comment c = new Comment() ;			
+    c.setContent(&quot;my content&quot;) ;
+    Date now = new Date() ;
+    c.setCreatedTime(now) ;
+    c.setUserName(&quot;lucy&quot;) ;
+    c.setUserId(i) ;			
+    Guzz.setTableCondition(new User(1)) ;
 			
-			Guzz.setTableCondition(new User(1)) ;
-			
-			session.insert(c) ;
+    session.insert(c) ;
 </pre>
 								我们看到代码中多了一行：Guzz.setTableConditon(new User(1))
 								;，这个正是shadow参数的传递方式。guzz通过Guzz.setTableConditon(Object
@@ -139,7 +139,8 @@ public class CommentShadowView extends AbstractShadowTableView {
 								<p>
 									<strong>第一：</strong>查询表达式。
 								</p>
-								<pre class="prettyprint">                TransactionManager tm = guzzContext.getTransactionManager() ;
+<pre class="prettyprint">
+        TransactionManager tm = guzzContext.getTransactionManager() ;
 		ReadonlyTranSession session = tm.openDelayReadTran() ;
 		
 		Guzz.setTableCondition(new User(1)) ; //设置分表条件
@@ -157,7 +158,8 @@ public class CommentShadowView extends AbstractShadowTableView {
 								<p>
 									<strong>第二：</strong>程序拼装的sql。
 								</p>
-								<pre class="prettyprint">                TransactionManager tm = gf.getTransactionManager() ;
+								<pre class="prettyprint">
+        TransactionManager tm = gf.getTransactionManager() ;
 		ReadonlyTranSession session = tm.openDelayReadTran() ;
 		
 		String sql = &quot;select * from @@comment where userName = :param_userName&quot; ;
@@ -198,7 +200,8 @@ public class CommentShadowView extends AbstractShadowTableView {
 									orm=&quot;comment&quot;&gt;</tt>
 								，此时将按照comment领域对象的映射关系（Comment.hbm.xml）进行orm操作（hibernate的映射方式），不用在重复配置映射。
 								言归正传，下面开始使用配置的sql执行查询：
-								<pre class="prettyprint">                TransactionManager tm = gf.getTransactionManager() ;
+								<pre class="prettyprint">
+        TransactionManager tm = gf.getTransactionManager() ;
 		ReadonlyTranSession session = tm.openDelayReadTran() ;
 
 		Guzz.setTableCondition(new User(1)) ;
