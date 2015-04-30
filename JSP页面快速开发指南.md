@@ -20,7 +20,7 @@
 				href="#快速了解guzz_tablib" class="section_anchor"></a>
 		</h2>
 
-		<a href="/p/guzz/wiki/TutorialTaglib?wl=zh-Hans">guzz tablig的安装与概述</a>
+		<a href="/liukaixuan/guzz/wiki/guzz%20taglib">guzz tablig的安装与概述</a>
 
 		<h2>
 			<a name="guzz_taglib详细介绍"></a>guzz taglib详细介绍<a
