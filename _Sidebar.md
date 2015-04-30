@@ -42,12 +42,12 @@
 [9]: https://github.com/liukaixuan/guzz/wiki/查询表达式
 [10]: https://github.com/liukaixuan/guzz/wiki/guzz%20taglib
 [11]: https://github.com/liukaixuan/guzz/wiki/配置数据库连接池
-[12]: https://github.com/liukaixuan/guzz/wiki/延迟加载(lazy load)与自定义加载(如从文件系统或Web Service中加载某些属性)
+[12]: https://github.com/liukaixuan/guzz/wiki/延迟加载(lazy%20load)与自定义加载(如从文件系统或Web%20Service中加载某些属性)
 [13]: https://github.com/liukaixuan/guzz/wiki/Blob与Clob使用
 [14]: https://github.com/liukaixuan/guzz/wiki/Service1:服务的使用和编写
 [15]: https://github.com/liukaixuan/guzz/wiki/Service2:编写支持异步调用的服务
-[16]: https://github.com/liukaixuan/guzz/wiki/表分切（Shadow Table）
-[17]: https://github.com/liukaixuan/guzz/wiki/自定义属性表（Custom Table）
+[16]: https://github.com/liukaixuan/guzz/wiki/表分切（Shadow%20Table）
+[17]: https://github.com/liukaixuan/guzz/wiki/自定义属性表（Custom%20Table）
 [18]: https://github.com/liukaixuan/guzz/wiki/VirtualDB
 [19]: https://github.com/liukaixuan/guzz/wiki/动态拼接SQL（TemplatedSQL）
 [20]: https://github.com/liukaixuan/guzz/wiki/动态加载SQL（DynamicSQL）
