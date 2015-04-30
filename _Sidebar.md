@@ -26,7 +26,7 @@
 * [21. 动态加载SQL（DynamicSQL）][21]
 
 # 附录：
-* [1. guzz自带的基础服务介绍][home]
+* [1. guzz自带的基础服务介绍][F1]
 * [2. 在guzz中获取spring定义的bean][home]
 * [3. Guzz JPA Annotation参考][home]
 * [4. 单元测试覆盖情况][home]
@@ -54,3 +54,8 @@
 [20]: https://github.com/liukaixuan/guzz/wiki/%E5%8A%A8%E6%80%81%E6%8B%BC%E6%8E%A5SQL%EF%BC%88TemplatedSQL%EF%BC%89
 [21]: https://github.com/liukaixuan/guzz/wiki/%E5%8A%A8%E6%80%81%E5%8A%A0%E8%BD%BDSQL%EF%BC%88DynamicSQL%EF%BC%89
 [home]: https://github.com/liukaixuan/guzz/wiki/working
+[F1]: https://github.com/liukaixuan/guzz/wiki/guzz%E8%87%AA%E5%B8%A6%E7%9A%84%E5%9F%BA%E7%A1%80%E6%9C%8D%E5%8A%A1%E4%BB%8B%E7%BB%8D
+[F2]: https://github.com/liukaixuan/guzz/wiki/guzz%E8%87%AA%E5%B8%A6%E7%9A%84%E5%9F%BA%E7%A1%80%E6%9C%8D%E5%8A%A1%E4%BB%8B%E7%BB%8D
+[F3]: https://github.com/liukaixuan/guzz/wiki/guzz%E8%87%AA%E5%B8%A6%E7%9A%84%E5%9F%BA%E7%A1%80%E6%9C%8D%E5%8A%A1%E4%BB%8B%E7%BB%8D
+
+[F4]: https://github.com/liukaixuan/guzz/wiki/guzz%E8%87%AA%E5%B8%A6%E7%9A%84%E5%9F%BA%E7%A1%80%E6%9C%8D%E5%8A%A1%E4%BB%8B%E7%BB%8D
