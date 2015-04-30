@@ -52,5 +52,5 @@
 [18]: https://github.com/liukaixuan/guzz/wiki/自定义属性表（Custom%20Table）
 [19]: https://github.com/liukaixuan/guzz/wiki/%E5%88%86%E5%B8%83%E5%BC%8F%E5%88%87%E8%A1%A8(VirtualDB)
 [20]: https://github.com/liukaixuan/guzz/wiki/%E5%8A%A8%E6%80%81%E6%8B%BC%E6%8E%A5SQL%EF%BC%88TemplatedSQL%EF%BC%89
-[21]: https://github.com/liukaixuan/guzz/wiki/动态加载SQL（DynamicSQL）
+[21]: https://github.com/liukaixuan/guzz/wiki/%E5%8A%A8%E6%80%81%E5%8A%A0%E8%BD%BDSQL%EF%BC%88DynamicSQL%EF%BC%89
 [home]: https://github.com/liukaixuan/guzz/wiki/working
