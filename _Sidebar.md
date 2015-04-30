@@ -6,7 +6,7 @@
 * [3. 配置guzz.xml][3]
 * [4. 配置guzz_app.properties][4]
 * [5. 配置数据库映射文件hbm.xml][5]
-* [6. 或通过annotation声明ORM][home]
+* [6. 或通过annotation声明ORM][6]
 * [7. 或按照目录声明ORM][home]
 * [8. 编写数据库操作][home]
 * [9. 查询表达式][home]
@@ -36,4 +36,5 @@
 [3]: https://github.com/liukaixuan/guzz/wiki/%E9%85%8D%E7%BD%AEguzz.xml
 [4]: https://github.com/liukaixuan/guzz/wiki/%E9%85%8D%E7%BD%AEguzz_app.properties
 [5]: https://github.com/liukaixuan/guzz/wiki/配置数据库映射文件hbm.xml
+[6]: https://github.com/liukaixuan/guzz/wiki/%E9%80%9A%E8%BF%87annotation%E5%A3%B0%E6%98%8EORM#
 [home]: https://github.com/liukaixuan/guzz/wiki/working
