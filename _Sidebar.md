@@ -31,6 +31,11 @@
 * [3. Guzz JPA Annotation参考][F3]
 * [4. Velocity支持][F4]
 * [5. 单元测试覆盖情况][F5]
+* [6. JSP页面快速开发指南][F6]
+* [7. taglib doc][F7]
+* [8. 单元测试覆盖情况][F8]
+
+
 
 
 [home]: https://github.com/liukaixuan/guzz/
@@ -61,3 +66,6 @@
 [F3]: https://github.com/liukaixuan/guzz/wiki/Guzz%20JPA%20Annotation参考
 [F4]: https://github.com/liukaixuan/guzz/wiki/Velocity支持
 [F5]: https://github.com/liukaixuan/guzz/wiki/单元测试覆盖情况
+[F6]: https://github.com/liukaixuan/guzz/wiki/JSP页面快速开发指南
+[F7]: http://www.guzz.org/docs/javadoc/index.html
+[F8]: http://www.guzz.org/docs/tlddocs/index.html
