@@ -250,7 +250,7 @@ public class CommentShadowView extends AbstractShadowTableView {
 								</ul>
 							</div>
 						</div>
-					</td>
-				<tr>
-			</table>
-		</div>
+</td>
+<tr>
+</table>
+</div>
