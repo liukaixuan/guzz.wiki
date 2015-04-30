@@ -21,7 +21,7 @@
 * [16. Service3:编写RPC远程调用服务示例][16]
 * [17. 表分切（Shadow Table）][17]
 * [18. 自定义属性表（Custom Table）][18]
-* [19. VirtualDB][19]
+* [19. 分布式切表（Virtual DB）][19]
 * [20. 动态拼接SQL（TemplatedSQL）][20]
 * [21. 动态加载SQL（DynamicSQL）][21]
 
@@ -50,7 +50,7 @@
 [16]: https://github.com/liukaixuan/guzz/wiki/Service3:编写RPC远程调用服务示例
 [17]: https://github.com/liukaixuan/guzz/wiki/表分切（Shadow%20Table）
 [18]: https://github.com/liukaixuan/guzz/wiki/自定义属性表（Custom%20Table）
-[19]: https://github.com/liukaixuan/guzz/wiki/VirtualDB
+[19]: https://github.com/liukaixuan/guzz/wiki/%E5%88%86%E5%B8%83%E5%BC%8F%E5%88%87%E8%A1%A8(VirtualDB)
 [20]: https://github.com/liukaixuan/guzz/wiki/动态拼接SQL（TemplatedSQL）
 [21]: https://github.com/liukaixuan/guzz/wiki/动态加载SQL（DynamicSQL）
 [home]: https://github.com/liukaixuan/guzz/wiki/working
