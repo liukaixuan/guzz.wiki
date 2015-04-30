@@ -14,15 +14,15 @@
 * [11. 配置数据库连接池][11]
 
 # 高级设置：
-* [12. 延迟加载(lazy load)与自定义加载(如从文件系统或Web Service中加载某些属性)][home]
-* [13. Blob与Clob使用][home]
-* [14. Service1:服务的使用和编写][home]
-* [15. Service2:编写支持异步调用的服务][home]
-* [16. 表分切（Shadow Table）][home]
-* [17. 自定义属性表（Custom Table）][home]
-* [18. VirtualDB][home]
-* [19. 动态拼接SQL（TemplatedSQL）][home]
-* [20. 动态加载SQL（DynamicSQL）][home]
+* [12. 延迟加载(lazy load)与自定义加载(如从文件系统或Web Service中加载某些属性)][12]
+* [13. Blob与Clob使用][13]
+* [14. Service1:服务的使用和编写][14]
+* [15. Service2:编写支持异步调用的服务][15]
+* [16. 表分切（Shadow Table）][16]
+* [17. 自定义属性表（Custom Table）][17]
+* [18. VirtualDB][18]
+* [19. 动态拼接SQL（TemplatedSQL）][19]
+* [20. 动态加载SQL（DynamicSQL）][20]
 
 # 附录：
 * [1. guzz自带的基础服务介绍][home]
@@ -42,12 +42,13 @@
 [9]: https://github.com/liukaixuan/guzz/wiki/查询表达式
 [10]: https://github.com/liukaixuan/guzz/wiki/guzz%20taglib
 [11]: https://github.com/liukaixuan/guzz/wiki/配置数据库连接池
-[12]: https://github.com/liukaixuan/guzz/wiki/批量添加领域对象映射
-[13]: https://github.com/liukaixuan/guzz/wiki/批量添加领域对象映射
-[14]: https://github.com/liukaixuan/guzz/wiki/批量添加领域对象映射
-[15]: https://github.com/liukaixuan/guzz/wiki/批量添加领域对象映射
-[17]: https://github.com/liukaixuan/guzz/wiki/批量添加领域对象映射
-[18]: https://github.com/liukaixuan/guzz/wiki/批量添加领域对象映射
-[19]: https://github.com/liukaixuan/guzz/wiki/批量添加领域对象映射
-[20]: https://github.com/liukaixuan/guzz/wiki/批量添加领域对象映射
+[12]: https://github.com/liukaixuan/guzz/wiki/延迟加载(lazy load)与自定义加载(如从文件系统或Web Service中加载某些属性)
+[13]: https://github.com/liukaixuan/guzz/wiki/Blob与Clob使用
+[14]: https://github.com/liukaixuan/guzz/wiki/Service1:服务的使用和编写
+[15]: https://github.com/liukaixuan/guzz/wiki/Service2:编写支持异步调用的服务
+[16]: https://github.com/liukaixuan/guzz/wiki/表分切（Shadow Table）
+[17]: https://github.com/liukaixuan/guzz/wiki/自定义属性表（Custom Table）
+[18]: https://github.com/liukaixuan/guzz/wiki/VirtualDB
+[19]: https://github.com/liukaixuan/guzz/wiki/动态拼接SQL（TemplatedSQL）
+[20]: https://github.com/liukaixuan/guzz/wiki/动态加载SQL（DynamicSQL）
 [home]: https://github.com/liukaixuan/guzz/wiki/working
