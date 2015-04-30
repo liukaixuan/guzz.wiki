@@ -1,5 +1,5 @@
-						<div id="wikicontent">
-							<div class="vt" id="wikimaincol">
+<div id="wikicontent">
+<div class="vt" id="wikimaincol">
 								<h2>
 									<a name="异步服务介绍"></a>异步服务介绍<a href="#异步服务介绍"
 										class="section_anchor"></a>
@@ -163,4 +163,4 @@ rpc.serviceURL=http://services.guzz.org/service/IPService</pre>
 					</td>
 				<tr>
 			</table>
-		</div>
+</div>
