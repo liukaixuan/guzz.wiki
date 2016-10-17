@@ -44,9 +44,7 @@ GuzzContext 将会在web app退出时，由容器通知关闭。
 * 2. 修改web.xml的配置项，将spring的ContextLoader的Loader定义删掉，如：
 
     <listener>
-
         <listener-class>org.springframework.web.context.ContextLoaderListener</listener-class>
-
     </listener>
 
 换成Guzz针对spring的Listener：
