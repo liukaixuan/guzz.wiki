@@ -41,7 +41,8 @@ GuzzContext 将会在web app退出时，由容器通知关闭。
 
 # 使用Spring IOC的web应用程序：
 * 1. 创建guzz的核心配置文件guzz.xml，并存在在/WEB-INF/目录下。
-* 2. 修改web.xml的配置项，将spring的ContextLoader的Loader定义删掉，如：
+* 2. 修改web.xml的配置项，将spring的ContextLoader的Loader定义删掉，
+如：
 
     <listener>
         <listener-class>org.springframework.web.context.ContextLoaderListener</listener-class>
