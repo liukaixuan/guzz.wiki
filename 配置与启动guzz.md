@@ -63,7 +63,9 @@ GuzzContext 将会在web app退出时，由容器通知关闭。
 * 4.支持spring声明式事务（需要guzz 1.3.0+）：
 修改guzz.xml，在tran定义上增加一个属性：locator="spring" 类似这样：
 
-    <tran locator="spring">
+
+    `<tran locator="spring">`
+
 
 如果您在spring中配置过Hibernate的声明式事务，把配置copy过来，然后（一般在applicationContext.xml文件中）修改transactionManager如下即可：
 
