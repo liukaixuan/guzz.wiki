@@ -44,7 +44,9 @@ GuzzContext 将会在web app退出时，由容器通知关闭。
 * 2. 修改web.xml的配置项，将spring的ContextLoader的Loader定义删掉，如：
 
 `    <listener>`
+
 `        <listener-class>org.springframework.web.context.ContextLoaderListener</listener-class>`
+
 `    </listener>`
 
 换成Guzz针对spring的Listener：
@@ -56,7 +58,9 @@ GuzzContext 将会在web app退出时，由容器通知关闭。
 * 3. 修改spring的applicationContext.xml，增加GuzzContext的配置：
 
 `   <bean id="guzzContext" class="org.guzz.web.context.spring.GuzzContextBeanFactory" factory-method="createGuzzContext">`
+
 `        <constructor-arg><value>/WEB-INF/guzz.xml</value></constructor-arg>`
+
 `    </bean>`
 
 一般情况下，我们还需要增加一个BaseDao的bean，类似hibernate中的sessionFactory.getHibernateTemplate()，基于此创建应用自己的Dao或Manager。
