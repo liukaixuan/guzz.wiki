@@ -20,8 +20,9 @@ guzz程序的核心为GuzzContext对象，完成GuzzContext的初始化并获取
     gc.shutdown() ;
 
 # 普通的Web应用：
-    创建guzz的核心配置文件guzz.xml，并存在在/WEB-INF/目录下。
-    修改web.xml文件，增加如下项：
+
+创建guzz的核心配置文件guzz.xml，并存在在/WEB-INF/目录下。
+修改web.xml文件，增加如下项：
 
     <context-param>
       <param-name>guzzConfigLocation</param-name>
@@ -60,9 +61,11 @@ GuzzContext 将会在web app退出时，由容器通知关闭。
 
 一般情况下，我们还需要增加一个BaseDao的bean，类似hibernate中的sessionFactory.getHibernateTemplate()，基于此创建应用自己的Dao或Manager。
 
+
     <bean id="abstractGuzzDao" class="org.guzz.dao.GuzzBaseDao" abstract="true">
-         <property name="guzzContext" ref="guzzContext" />
+        <property name="guzzContext" ref="guzzContext" />
     </bean>
+
 
 * 4.支持spring声明式事务（需要guzz 1.3.0+）：
 修改guzz.xml，在tran定义上增加一个属性：locator="spring" 类似这样：
