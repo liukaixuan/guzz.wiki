@@ -16,7 +16,7 @@
         <dialect name="mysql5dialect" class="org.guzz.dialect.Mysql5Dialect" />
         <dialect name="oracle10gdialect" class="org.guzz.dialect.Oracle10gDialect" />
         
-        <tran>
+        <tran locator="spring">
                 <dbgroup name="default" masterDBConfigName="masterDB" />
                 <dbgroup name="log" masterDBConfigName="masterDB" dialectName="mysql5dialect" />
                 <dbgroup name="oracle" masterDBConfigName="oracleDB" dialectName="oracle10gdialect" />
@@ -89,6 +89,8 @@
 **dialect：**指定数据库的实现方言。目前dialect主要用来创建主键，以及进行物理分页查询。dialect可以指定1个名称，默认为default。guzz允许一次管理多组不同类型的数据库，dialect可以配置多个。
 
 **tran：**定义数据库组，1个tran下可以有多个 dbgroup，每个dbgroup可以指定主数据库配置名和从数据库配置名，以及dialect名（默认用default）。guzz通过配置名，从配置服务器中查询配置，本例中就是从guzz_app.properties读取此组名的配置信息。每个dbgroup对应1个物理的数据库组，可以有主库从库之分，也可以通过不同的dialect名称设置不同类型的数据库厂商，默认的dialect名称为default。
+
+tran可以配置locator属性用于设定"事务选择器"，一般配置GuzzBaseDao使用，guzz自带两个内置实现，分别是spring和solo，默认为solo。solo是指当需要数据库写操作时，guzz会自动打开一个WriteTranSession，完成操作后提交并关闭此WriteTranSession。如果填写"spring"，guzz将尝试通过spring声明式事务获取WriteTranSession进行操作，如果获取失败，将报出错误。如果你在完全自定义事务，您也可以自己实现自定义的事务选择器，实现接口 org.guzz.transaction.TranSessionLocator，将locator配置成你自己实现类的全类名即可。
 
 **business：**定于领域对象。1个领域对象对应数据库中的一张表。领域对象必须指定一个名字name属性（以后称为 businessName），这个名字以后可以用来代替类名查询对象，以及在jsp taglib中标示读取什么对象。business可以指定dbgroup属性，标示对象存储在那一组数据库中，默认为default组。file属性制定hbm.xml文件位置。business可以指定interpret属性进行高级的taglib标签条件控制，interpret为实现 org.guzz.orm.BusinessInterpreter接口的完整类名，也可以指定class属性覆盖hbm.xml中设定的class。
 
