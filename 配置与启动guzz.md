@@ -48,6 +48,7 @@ GuzzContext 将会在web app退出时，由容器通知关闭。
           <listener-class>org.guzz.web.context.spring.GuzzWithSpringContextLoaderListener</listener-class>
     </listener>
 * 3. 修改spring的applicationContext.xml，增加GuzzContext的配置：
+
     <bean id="guzzContext" class="org.guzz.web.context.spring.GuzzContextBeanFactory" factory-method="createGuzzContext">
         <constructor-arg><value>/WEB-INF/guzz.xml</value></constructor-arg>
     </bean>
@@ -57,14 +58,19 @@ GuzzContext 将会在web app退出时，由容器通知关闭。
 `    <bean id="abstractGuzzDao" class="org.guzz.dao.GuzzBaseDao" abstract="true">
 `         <property name="guzzContext" ref="guzzContext" />
 `    </bean>
+
 * 4.支持spring声明式事务（需要guzz 1.3.0+）：
-修改guzz.xml，在tran定义上增加一个属性：locator="spring" 类似这样：
+ 修改guzz.xml，在tran定义上增加一个属性：locator="spring" 类似这样：
+
 `    <tran locator="spring">
-如果您在spring中配置过Hibernate的声明式事务，把配置copy过来，然后（一般在applicationContext.xml文件中）修改transactionManager如下即可：
+
+ 如果您在spring中配置过Hibernate的声明式事务，把配置copy过来，然后（一般在applicationContext.xml文件中）修改transactionManager如下即可：
+
 `    <bean id="transactionManager" class="org.guzz.web.context.spring.GuzzTransactionManager">
 `            <property name="guzzContext" ref="guzzContext" />
 `    </bean>
-如果你忘了怎么配置，这是一篇很好的文章：[Spring事务配置的五种方式](http://jie2workjava.iteye.com/blog/446250)
+
+ 如果你忘了怎么配置，这是一篇很好的文章：[Spring事务配置的五种方式](http://jie2workjava.iteye.com/blog/446250)
 
   补丁： 如果是基于annotation @Transactiona的事务声明，请下载 http://guzz.googlecode.com/svn/wiki/no-wikis/GuzzBaseDao.java encoding:UTF-8 这个类，在自己的工程中建个org.guzz.dao然后放进去，覆盖jar包中的类。
 
