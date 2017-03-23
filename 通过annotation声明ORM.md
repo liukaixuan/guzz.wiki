@@ -1,115 +1,183 @@
+**************Guzz JPA Annotation**************
 
-# 批量添加领域对象映射
+The Annotation of guzz is a combination of JPA specifications and some extended definitions to support guzz's special features like hibernate did.
+Guzz's annotation is only designed and should be used to replace the "hbm.xml", so it is a limited sub-collection of the JPA specifications without supports between classes(one-one, one-many, many-to, many-many) and JPA persist api.
+The extended annotations are similar to hibernate's, including the names and usages, except for the package name.
+The JPA specifications part is a sub-collection of JPA 1.0, without support between classes(one-one, one-many, many-to, many-many) and JPA persist api.
 
-对于大量的领域对象，可以通过 business-scan 进行批量配置。guzz启动时，进行目录文件扫描，并自动加载。
-<p>
-目录扫描支持hbm.xml文件和annotation映射两种，支持映射文件存储在单个文件中，也支持在jar包中。
+**************How to annotate a domain class?**************
 
-</p>
-示例：
-<p></p>
+Most of the time, to annotate a domain class in guzz, you have to add two annotations for that class: @javax.persistence.Entity and @org.guzz.annotations.Entity.
+The first one is a force demand of JPA specifications, while the later one is used to define the "business name" of the class for later using in your code.
+-A typical annotated domain class would be something like:
+	package org.guzz.test;
 
-	<business-scan resources=classpath*:/org/guzz/test/*.class" />
-	<business-scan dbgroup="cargoDB" resources="classpath*:org/guzz/test/shop/*.hbm.xml"/>
-	
-	<a-business name="article" dbgroup="appDB" class="xxx.xxx.Article" />
+	import java.util.Date;
 
-business-scan
-	在guzz.xml中声明，和business，a-business相同。
-business-scan
-	需guzz1.3.1以上版本支持，需要spring-core包支持。
-<p>
-business-scan
-	可以配置多个，按照在guzz.xml文件中从前往后的顺序加载。如果一个领域对象被声明多次，则第一次有效，其后的声明忽略。
-	同一个 business-scan 内，域对象加载顺序是随机的，不可控。
-</p>
-business和a-business 单独声明的域对象，优先级高于
-	business-scan。可以在 business-scan
-	声明目录后，用business或a-business进行单个配置的覆盖。
-<p>
-business-scan支持两个属性：
-<table class="wikitable">
-	<tr>
-		<td style="border: 1px solid #ccc; padding: 5px;"><strong>属性名</strong>
-		</td>
-		<td style="border: 1px solid #ccc; padding: 5px;"><strong>Required</strong>
-		</td>
-		<td style="border: 1px solid #ccc; padding: 5px;"><strong>作用</strong>
-		</td>
-	</tr>
-	<tr>
-		<td style="border: 1px solid #ccc; padding: 5px;">
-			resources</td>
-		<td style="border: 1px solid #ccc; padding: 5px;">必须</td>
-		<td style="border: 1px solid #ccc; padding: 5px;">
-			要扫描的目录。目录扫描使用的是spring的PathMatchingResourcePatternResolver，详细说明请参看
-			<a
-			href="http://static.springsource.org/spring/docs/2.5.x/api/org/springframework/core/io/support/PathMatchingResourcePatternResolver.html"
-			rel="nofollow">PathMatchingResourcePatternResolver</a>
-		</td>
-	</tr>
-	<tr>
-		<td style="border: 1px solid #ccc; padding: 5px;">
-			dbgroup</td>
-		<td style="border: 1px solid #ccc; padding: 5px;">可选</td>
-		<td style="border: 1px solid #ccc; padding: 5px;">
-			对象存储到的数据库组。默认使用扫描到的hbm.xml或是java
-			annotation中声明的dbgroup。如果设置了此项，则所有符合此package-scan的映射，dbgroup全部覆盖成这里设置的dbgroup。
-		</td>
-	</tr>
-</table>
-</p>
-<h2>
-	<a name="其他要求和例子"></a>其他要求和例子<a href="#其他要求和例子"class="section_anchor"></a>
-</h2>
-使用 package-scan，必须在类中或hbm.xml中声明business name。否则，扫描时会忽略。
+	import javax.persistence.Column;
+	import javax.persistence.GeneratedValue;
+	import javax.persistence.GenerationType;
+	import javax.persistence.TableGenerator;
 
-<p>例子，annotation方式：</p>
+	import org.guzz.annotations.Table;
 
-	@javax.persistence.Entity 
-	@org.guzz.annotations.Entity(businessName=“user“)
-	@org.guzz.annotations.Table(name=“tb_user“, dbGroup=“mainDB“)
-	public class User implements Serializable {
 
-	...
+	@javax.persistence.Entity
+	@org.guzz.annotations.Entity(businessName = "comment")
+	@Table(name="TB_COMMENT", shadow = CommentShadowView.class)
+	@TableGenerator(
+		name = "commentGen",
+		table="tb_id",
+		catalog="somelog",
+		schema="some_schema",
+		pkColumnName="pk",
+		pkColumnValue="2",
+		valueColumnName="id_count",
+		initialValue=100,
+		allocationSize=20
+		/*
+		 * create table tb_id(pk int(11) primary key, id_count int(11) default 0)
+		 * insert into tb_id(pk, id_count) values(2, 100)
+		 */
+	)
+	public class Comment {
 
+		@javax.persistence.Id
+		@GeneratedValue(generator="commentGen", strategy=GenerationType.TABLE)
+		private int id ;
+		
+		private int userId ;
+		
+		private String userName ;
+		
+		//@javax.persistence.Basic(fetch=FetchType.LAZY)
+		@Column(name="DESCRIPTION")
+		private String content ;
+		
+		private Date createdTime ;
+
+		public int getId() {
+			return id;
+		}
+
+		public void setId(int id) {
+			this.id = id;
+		}
+
+		//other gets/sets....	
 	}
 
+-Note that: Every annotated class must declare a primary key through @javax.persistence.Id. Guzz use that to decide the mapped properties should be on field or on property based on where the primary key annotation is.
+Read more of JPA Annotations Guzz supported, and guzz's extended annotations in Guzz JPA Annotation Reference.
+How to add annotated domain classes to a system?
 
-hbm.xml方式：
+We already know that, to add a hbm.xml to a system, you should add declarations in guzz.xml like
+<business name="user" dbgroup="default" class="org.guzz.test.User" interpret="" file="classpath:org/guzz/test/User.hbm.xml" />
+<business name="book" class="org.guzz.test.Book" file="classpath:org/guzz/test/Book.hbm.xml" />
+In the same principle, to add a annotated class, you should add declarations in guzz.xml with a new tag: a-business
+"a-business" has three attributes, and each tag declares one domain class. The three attributes are:
+Attribute Name	Required	Notes
+class	Required	the full qualified class name of the annotated domain class
+name	Optional	business name. Override the businessName annotated in the domain class.
+dbgroup	Optional	database group to store this object. Override the dbGroup annotated in the domain class.
+A typical sample:
 
-	<?xml version=“1.0“?>
-	<!DOCTYPE guzz-mapping PUBLIC “-//GUZZ//GUZZ MAPPING DTD//EN“ “http://www.guzz.org/dtd/guzz-mapping.dtd“>
-	<hibernate-mapping>
-	    <class name=“org.guzz.service.core.impl.IncUpdateBusiness“ table=“tb_guzz_su“ businessName=“guzzSlowUpdate“ dbGroup=“logDB“>
-    	    <id name=“id“ type=“bigint“ column=“gu_id“>
-        		<generator class=“native“>
-        			<param name=“sequence“>seq_iub_id</param>
-        		</generator>
-        	</id>
-        	<property name=“dbGroup“ type=“string“ column=“gu_db_group“ />
-        	<property name=“tableName“ type=“string“ column=“gu_tab_name“ />
-        	<property name=“columnToUpdate“ type=“string“ column=“gu_inc_col“ />
-        	<property name=“pkColunName“ type=“string“ column=“gu_tab_pk_col“ />
-        	<property name=“pkValue“ type=“string“ column=“gu_tab_pk_val“ />
-        	<property name=“countToInc“ type=“int“ column=“gu_inc_count“ />
-    	</class>
-	</hibernate-mapping>
+    <a-business name="user" dbgroup="default" class="org.guzz.test.User"/>
+	<a-business name="book" class="org.guzz.test.Book" />
+	<a-business name="userInfo" dbgroup="oracle" class="org.guzz.test.UserInfo" />
+	<a-business name="userInfo2" dbgroup="default" class="org.guzz.test.UserInfoH2" />
+	<a-business name="comment" dbgroup="default" class="org.guzz.test.Comment"/>
+	<a-business name="cargo" class="org.guzz.test.shop.Cargo" />
+	<a-business name="sp" class="org.guzz.test.shop.SpecialProperty" />
+The source code of the annotated classes can be found in guzz's test source code.
+Samples of Annotating Primary Generators
 
+native(auto-increment in mysql and H2):
 
-<h2>
-	<a name="内部实现原理"></a>内部实现原理<a href="#内部实现原理" lass="section_anchor"></a>
-</h2>
+	@javax.persistence.Entity
+	@org.guzz.annotations.Entity(businessName="user")
+	@Table(name="tb_user")
+	public class User implements Serializable {
+	
+		private int id ;
+		...
+		
+		@javax.persistence.Id
+		@GeneratedValue(strategy=GenerationType.AUTO)
+		public int getId() {
+			return id;
+		}
+	...
 
-【仅供参考，以后可能会变】
-guzz启动时，使用spring的PathMatchingResourcePatternResolver加载所有符合resources条件的资源，只要资源可以读，则按照java类加载，然后根据annotation判断是否是域对象；是则加载，否则，按照hbm.xml加载。如果都不行，则忽略。
+assigned:
 
-<p>
-因此，package-scan时，guzz只考虑符合条件的文件内容，不考虑文件名称。
+	@javax.persistence.Entity
+	@Table(name="tb_user")
+	public class User implements Serializable {
+		
+		private int id ;
+		...
+		
+		@javax.persistence.Id
+		@GenericGenerator(name = "assignedGen", strategy = "assigned")
+		@GeneratedValue(generator = "assignedGen")
+		public int getId() {
+			return id;
+		}
+		...
+sequence:
 
-假如 resources=“classpath*:org/guzz/test/shop/*“，则此目录下即便有一个文件叫 abc.txt 或是abc.hbm.xml.bak，或是NotUseAnyMore.class.bak，只要文件内容是映射文件内容，一样会被加载。
+	@javax.persistence.Entity
+	@Table(name="tb_user")
+	public class User implements Serializable {
+		
+		private int id ;
+		...
+		
+		@javax.persistence.Id
+		@Column(name="pk")
+		@GeneratedValue(generator="userIdGen")
+		@GenericGenerator(name="userIdGen", strategy="sequence", parameters={@Parameter(name="sequence", value="seq_user_id")}
+		)
+		public id getId() {
+			return id;
+		}
+		...
 
-如果您需要package-scan，但又不使用spring，请留言。如果有较多这种场景，我们会开发不依赖spring的package-scan。 
+random:
 
-</p>
+	@javax.persistence.Entity
+	@Table(name="tb_invitation_key")
+	public class InvitationKey implements Serializable {
+		
+		private String id ;
+		...
+		
+		@javax.persistence.Id
+		@GeneratedValue(generator="randomGen")
+		@GenericGenerator(name = "randomGen", strategy = "random", parameters={@Parameter(name = "length", value = "32")})
+		public String getId() {
+			return id;
+		}
+		...
+
+uuid:
+
+	@javax.persistence.Entity
+	@Table(name="tb_invitation_key")
+	public class InvitationKey implements Serializable {
+		
+		private String id ;
+		...
+		
+		@javax.persistence.Id
+		@GeneratedValue(generator="uuidGen")
+		@GenericGenerator(name = "uuidGen", strategy = "uuid")
+		public String getId() {
+			return id;
+		}
+		...
+
+Other Identify Generators and their parameters: TutorialHbmXml
+
 
