@@ -43,39 +43,38 @@ loader： 指定字段的特殊读取类。通过loader可以定义某些字段�
     &lt;/class&gt;
 &lt;/hibernate-mapping&gt;
 </pre><h2><a name="类似ibatis的映射"></a>类似ibatis的映射<a href="#类似ibatis的映射" class="section_anchor"></a></h2>在guzz.xml中进行定义，示例： 
-<p>  </p><pre class="prettyprint">	&lt;sqlMap dbgroup=&quot;default&quot;&gt;
+
+    <sqlMap dbgroup="default">	
+	<update id="updateUserFavCount" orm="userObjectMap">
+		update @@user set @favCount = favCount + 1
+	</update>
 	
-		&lt;update id=&quot;updateUserFavCount&quot; orm=&quot;userObjectMap&quot;&gt;
-			update @@user set @favCount = favCount + 1
-		&lt;/update&gt;
-		
-		&lt;update id=&quot;updateUserFavCount2&quot; orm=&quot;user&quot;&gt;
-			update @@user set @favCount = favCount + 1
-		&lt;/update&gt;
-		
-		&lt;select id=&quot;selectUsers&quot; orm=&quot;userObjectMap&quot;&gt;
-			select @id, @name, @vip, @favCount from @@user
-		&lt;/select&gt;
-		
-		&lt;select id=&quot;listCommentsByName&quot; orm=&quot;commentMap&quot; &gt;
-			select * from @@commentMap where @userName = :userName
-		&lt;/select&gt;
-				
-		&lt;orm id=&quot;userObjectMap&quot; class=&quot;org.guzz.test.UserModel&quot;&gt;
-			&lt;result property=&quot;id&quot; column=&quot;pk&quot;/&gt;
-		    &lt;result property=&quot;name&quot; column=&quot;userName&quot;/&gt;
-		    &lt;result property=&quot;favCount&quot; column=&quot;FAV_COUNT&quot;/&gt;
-		    &lt;result property=&quot;vip&quot; column=&quot;VIP_USER&quot;/&gt;
-		&lt;/orm&gt;
-		
-		&lt;orm id=&quot;commentMap&quot; dbgroup=&quot;commentDB&quot; class=&quot;org.guzz.test.Comment&quot; table=&quot;TB_COMMENT&quot; shadow=&quot;org.guzz.test.CommentShadowView&quot;&gt;
-			&lt;result property=&quot;id&quot; column=&quot;id&quot; type=&quot;int&quot;/&gt;
-		    &lt;result property=&quot;userId&quot; column=&quot;userId&quot; type=&quot;int&quot;/&gt;
-		    &lt;result property=&quot;userName&quot; column=&quot;userName&quot; type=&quot;string&quot; /&gt;
-		    &lt;result property=&quot;createdTime&quot; column=&quot;createdTime&quot; type=&quot;datetime&quot; /&gt;
-		&lt;/orm&gt;
-	&lt;/sqlMap&gt;
-</pre>
+	<update id="updateUserFavCount2" orm="user">
+		update @@user set @favCount = favCount + 1
+	</update>
+	
+	<select id="selectUsers" orm="userObjectMap">
+		select @id, @name, @vip, @favCount from @@user
+	</select>
+	
+	<select id="listCommentsByName" orm="commentMap" >
+		select * from @@commentMap where @userName = :userName
+	</select>
+			
+	<orm id="userObjectMap" class="org.guzz.test.UserModel">
+		<result property="id" column="pk"/>
+	    <result property="name" column="userName"/>
+	    <result property="favCount" column="FAV_COUNT"/>
+	    <result property="vip" column="VIP_USER"/>
+	</orm>
+	
+	<orm id="commentMap" dbgroup="commentDB" class="org.guzz.test.Comment" table="TB_COMMENT" shadow="org.guzz.test.CommentShadowView">
+		<result property="id" column="id" type="int"/>
+	    <result property="userId" column="userId" type="int"/>
+	    <result property="userName" column="userName" type="string" />
+	    <result property="createdTime" column="createdTime" type="datetime" />
+	</orm>
+    </sqlMap>
  </div>
  </div>
  </td><tr>
